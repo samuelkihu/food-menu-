@@ -1,0 +1,485 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>food restorant</title>
+    <style>
+        * {
+            margin: 8px;
+            font-size-adjust: none;
+        }
+
+        img {
+            width: 300px;
+            height: 250px;
+            margin-top: 10%;
+            border-radius: 12px;
+            justify-content: left;
+        }
+
+        .welcome {
+            position: relative;
+        }
+
+        .text {
+            text-align: center;
+            margin-left: 50%;
+            margin-top: -29%;
+            justify-content: right;
+            color: rgb(3, 2, 2);
+            padding: 10px;
+            width: 500px;
+            height: 250px;
+            background-color: rgb(255, 255, 255);
+        }
+
+        button {
+            background-color: rgb(64, 164, 93);
+            width: 150px;
+            height: 40px;
+            margin-top: 40px;
+            color: whitesmoke;
+            font-weight: bolder;
+            border-radius: 5px;
+            transition: all 0.3s;
+            cursor: pointer;
+            border: none;
+        }
+
+        .aa {
+            width: 300px;
+            height: 250px;
+            margin-left: 50%;
+            margin-top: -20%;
+        }
+
+        button:hover {
+            color: white;
+            background-color: #2e8b47;
+            transform: scale(1.15);
+            box-shadow: 0 5px 10px rgba(0, 0, 0, 0.1);
+
+        }
+
+        .text h1 {
+            font-weight: bold;
+            color: black;
+            font-family: 'Franklin Gothic Medium', 'Arial Narrow', Arial, sans-serif;
+            margin: 2px;
+        }
+
+        .text p {
+            margin: 4px;
+            color: black;
+            /* font-weight: lighter; */
+            font-family: 'Gill Sans', 'Gill Sans MT', Calibri, 'Trebuchet MS', sans-serif;
+        }
+
+        .navigationbar {
+            margin-top: 0px;
+            text-align: center;
+            background-color: rgb(255, 255, 255, 0.90);
+            position: sticky;
+            width: 100%;
+            border-radius: 12px;
+            z-index: 1000;
+            height: 60px;
+            top: 0;
+            box-shadow: 0 2px 10px rgba(0, 0, 0, 0.1);
+        }
+
+        .navigationbar ul {}
+
+        .navigationbar ul li {
+            list-style: none;
+            display: inline-block;
+            margin-left: 20px;
+        }
+
+        .navigationbar ul li a {
+            text-decoration: none;
+            color: rgb(35, 9, 9);
+            font-weight: bolder;
+            margin: 20px;
+        }
+
+        /* ADDED CSS FOR TEXT OVER IMAGE */
+        .menu-item {
+            position: relative;
+            width: 250px;
+            height: 250px;
+            border-radius: 12px;
+            display: inline-block;
+        }
+
+        .menu-item img {
+            width: 100%;
+            height: 100%;
+            border-radius: 12px;
+            display: block;
+        }
+
+        .menu-item-text {
+            position: absolute;
+            bottom: 0;
+            left: 0;
+            width: 100%;
+            background: linear-gradient(transparent, rgba(0, 0, 0, 0.8));
+            color: white;
+            padding: 15px; 
+            box-sizing: border-box;
+            border-radius: 0 0 12px 12px;
+        }
+
+        .menu-item-text h3 {
+            font-size: 1.3rem;
+            margin-bottom: 5px;
+        }
+
+        .menu-item-text p {
+            margin: 0;
+            font-size: 0.9rem;
+            /* color: white; */
+        }
+
+        .price {
+            font-weight: bolder;
+            color: #16e751;
+            font-size: 1.2rem;
+            margin-top: 5px;
+        }
+
+        .center-text .menu-item-text {
+            text-align: center;
+            top: 86%;
+            bottom: auto;
+            transform: translateY(-50%);
+            background: rgba(0, 0, 0, 0.4);
+            border-radius: 12px;
+        }
+
+        .variations {
+            margin-top: 180px;
+            background-color: white;
+            text-align: center;
+        }
+
+        .variation {
+            display: inline-block;
+            display: grid;
+            grid-template-columns: repeat(4, 1fr);
+            gap: 20px;
+            max-width: 1200px;
+            margin: 0 auto;
+    
+        }
+
+        .footer {
+            background-color: rgb(243, 236, 236);
+            margin-bottom: 20px;
+            border-radius: 12px;
+            margin-top: 60px;
+        }
+
+        .footerw {
+            display: inline-block;
+            color: rgb(1, 1, 1);
+            font-weight: 200;
+            margin: 20px;
+            margin-left: 50px;
+            top: 0;
+            vertical-align: top;
+            width: 30%;
+            margin: 20px 1.5%;
+        }
+
+        .footerw h1 {
+            font-size: large;
+            text-decoration: underline;
+            text-align: center;
+        }
+
+        .footerw p {
+            text-align: center;
+        }
+         /* Media Queries for specific breakpoints */
+        @media (max-width: 768px) {
+            * {
+                margin: 8px;
+            }
+            
+            .welcome {
+                flex-direction: column;
+                align-items: center;
+            }
+            
+            .text {
+                margin-left: 0;
+                margin-top: 20px;
+            }
+            .aa{
+                margin-left: 0px;
+                margin-top: 20px;
+            }
+            .variation {
+                grid-template-columns: repeat(2, 1fr);
+            }
+            .center-text{
+width:100 ;
+            }
+            .footerw {
+                width: 100%;
+                max-width: 100%;
+            }
+        }
+
+        @media (max-width: 480px) {
+            * {
+                margin: 5px;
+            }
+            
+            .navigationbar ul li {
+                margin: 3px 5px;
+            }
+            
+            .navigationbar ul li a {
+                padding: 8px 10px;
+                font-size: 0.9rem;
+            }
+            
+            .variation {
+                grid-template-columns: 1fr;
+            }
+            
+            .menu-item {
+                height: 100px;
+            }
+            
+            .text h1 {
+                font-size: 1.3rem;
+            }
+            
+            .text p {
+                font-size: 0.9rem;
+            }
+        }
+
+        @media (min-width: 1200px) {
+            .variation {
+                grid-template-columns: repeat(4, 1fr);
+            }
+            
+            .footerw {
+                width: 30%;
+            }
+        }
+    </style>
+
+</head>
+
+<body>
+    <!-- the navigation bar with background color also -->
+   <div class="navigationbar">
+    <ul>
+        <li><a href="#home">HOME</a></li>
+        <li><a href="#menu">MENU</a></li>
+        <li><a href="#contact">CONTACT</a></li>
+    </ul>
+</div>
+    <!-- the welcoming page with white background and a image -->
+    <div class="welcome" id="home">
+        <img src="no-fail-chicken-sheet-pan-chicken-a4928fd8f507443d9118047bc08ccd44.jpg" alt="">
+        <div class="aa">
+            <img src="backgg.webp" alt="">
+        </div>
+        <!-- some welcoming text and a menu button -->
+        <div class="text">
+            <h1>TAKE A BITE WITH A SMILE</h1>
+            <P>Welcome to wema restorant where your smile matters </P>
+            <p>we are number one restorant in town</p>
+            <button>CHECK OUR MENU</button>
+        </div>
+    </div>
+    <!-- the menu -->
+
+    <div class="variations" id="menu">
+        <div class="variation">
+            <!-- food -->
+            <div class="menu-item center-text">
+                <img src="pizza🍕.webp" alt="" class="">
+                <div class="menu-item-text">
+                    <h3>GREEK PIZZA</h3>
+                    <p>Premium cut with herbs</p>
+                    <p class="price">$24.99</p>
+                </div>
+            </div>
+            <!-- foood -->
+            <div class="menu-item center-text">
+                <img src="Sun-dried-tomato-chickpea-burgers-beer-battered-onion-rings-500x500.jpg" alt="" class="">
+                <div class="menu-item-text">
+                    <h3>GREEK PIZZA</h3>
+                    <p>Premium cut with herbs</p>
+                    <p class="price">$24.99</p>
+                </div>
+            </div>
+            <!-- food -->
+            <div class="menu-item center-text">
+                <img src="shutterstockRF_672197482.jpg" alt="" class="">
+                <div class="menu-item-text">
+                    <h3>GREEK PIZZA</h3>
+                    <p>Premium cut with herbs</p>
+                    <p class="price">$24.99</p>
+                </div>
+            </div>
+            <!-- food -->
+            <div class="menu-item center-text">
+                <img src="Traditional-British-food.jpg" alt="" class="">
+                <div class="menu-item-text">
+                    <h3>GREEK PIZZA</h3>
+                    <p>Premium cut with herbs</p>
+                    <p class="price">$24.99</p>
+                </div>
+            </div>
+
+            <!-- foood block 2 -->
+            <div class="menu-item center-text">
+                <img src="OIP.webp" alt="" class="">
+                <div class="menu-item-text">
+                    <h3>GREEK PIZZA</h3>
+                    <p>Premium cut with herbs</p>
+                    <p class="price">$24.99</p>
+                </div>
+            </div>
+            <!-- foood -->
+            <div class="menu-item center-text">
+                <img src="OIP (1).webp" alt="" class="">
+                <div class="menu-item-text">
+                    <h3>GREEK PIZZA</h3>
+                    <p>Premium cut with herbs</p>
+                    <p class="price">$24.99</p>
+                </div>
+            </div>
+            <!-- food -->
+            <div class="menu-item center-text">
+                <img src="SteakBites_6.webp" alt="" class="">
+                <div class="menu-item-text">
+                    <h3>GREEK PIZZA</h3>
+                    <p>Premium cut with herbs</p>
+                    <p class="price">$24.99</p>
+                </div>
+            </div>
+            <!-- food -->
+            <div class="menu-item center-text">
+                <img src="steak-bites-4-scaled.jpg" alt="" class="">
+                <div class="menu-item-text">
+                    <h3>GREEK PIZZA</h3>
+                    <p>Premium cut with herbs</p>
+                    <p class="price">$24.99</p>
+                </div>
+            </div>
+
+            <!-- block 3 -->
+            <div class="menu-item center-text">
+                <img src="OIP (2).webp" alt="" class="">
+                <div class="menu-item-text">
+                    <h3>GREEK PIZZA</h3>
+                    <p>Premium cut with herbs</p>
+                    <p class="price">$24.99</p>
+                </div>
+            </div>
+            <!-- foood -->
+            <div class="menu-item center-text">
+                <img src="OIP (4).webp" alt="" class="">
+                <div class="menu-item-text">
+                    <h3>GREEK PIZZA</h3>
+                    <p>Premium cut with herbs</p>
+                    <p class="price">$24.99</p>
+                </div>
+            </div>
+            <!-- food -->
+            <div class="menu-item center-text">
+                <img src="AA1zGKTZ.jpg" alt="" class="">
+                <div class="menu-item-text">
+                    <h3>GREEK PIZZA</h3>
+                    <p>Premium cut with herbs</p>
+                    <p class="price">$24.99</p>
+                </div>
+            </div>
+            <!-- food -->
+            <div class="menu-item center-text">
+                <img src="OIP (3).webp" alt="" class="">
+                <div class="menu-item-text">
+                    <h3>GREEK PIZZA</h3>
+                    <p>Premium cut with herbs</p>
+                    <p class="price">$24.99</p>
+                </div>
+            </div>
+
+        </div>
+    </div>
+    <!-- footer -->
+    <div class="footer" id="contact">
+        <div class="footerw">
+            <h1>ABOUT US</h1>
+            <p>wema restaurant is the best restarunt existing in town</p>
+            <p>we aim to offer best food </p>
+        </div>
+        <div class="footerw">
+            <h1>CONTACT</h1>
+            <p>
+                EMAIL:kihusamuel935gmail
+            </p>
+            <p>
+                Call:0748281670
+            </p>
+        </div>
+        <div class="footerw">
+            <h1>FOLLOW US</h1>
+            <p>instargram|tweeter|whatsapp</p>
+        </div>
+    </div>
+    <script>
+        // Restaurant Website JavaScript - Navigation and Button Only
+        document.addEventListener('DOMContentLoaded', function() {
+            // 1. Smooth scrolling for navigation links
+            const navLinks = document.querySelectorAll('.navigationbar a');
+            navLinks.forEach(link => {
+                link.addEventListener('click', function(e) {
+                    e.preventDefault();
+                    const targetId = this.getAttribute('href');
+                    
+                    // If it's a section link (like #home, #menu, etc.)
+                    if (targetId && targetId.startsWith('#')) {
+                        const targetElement = document.querySelector(targetId);
+                        if (targetElement) {
+                            window.scrollTo({
+                                top: targetElement.offsetTop - 80,
+                                behavior: 'smooth'
+                            });
+                        }
+                    }
+                });
+            });
+
+            // 2. Menu button functionality - scroll to menu section
+            const menuButton = document.querySelector('.text button');
+            if (menuButton) {
+                menuButton.addEventListener('click', function() {
+                    const menuSection = document.querySelector('#menu');
+                    if (menuSection) {
+                        window.scrollTo({
+                            top: menuSection.offsetTop - 80,
+                            behavior: 'smooth'
+                        });
+                    }
+                });
+            }
+
+            console.log('Navigation and button functionality loaded!');
+        });
+    </script>
+</body>
+
+</html>
